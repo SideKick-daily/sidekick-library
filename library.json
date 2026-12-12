@@ -1,0 +1,15 @@
+{
+  "shelves": [
+    {"id": "books", "name": "Books", "blurb": "The best books, one page each."},
+    {"id": "how-it-works", "name": "How It Works", "blurb": "Companies, industries and systems, explained on one page."},
+    {"id": "geography", "name": "Geography", "blurb": "Countries, cities and places, on one page."},
+    {"id": "history", "name": "History", "blurb": "Moments that shaped the world, on one page."}
+  ],
+  "items": [
+    {"shelf": "books", "title": "Clear Thinking", "author": "Shane Parrish", "desc": "13 lessons on thinking clearly in everyday moments, on one page. Free.", "pdf": "sheets/clear-thinking.pdf", "file": "SideKick - Clear Thinking - Cheat Sheet.pdf", "thumb": "thumbs/clear-thinking.jpg", "added": "2026-12-10"},
+    {"shelf": "books", "title": "The Book of Elon", "author": "Eric Jorgenson", "desc": "15 lessons on mission, first principles and speed, on one page. Free.", "pdf": "sheets/the-book-of-elon.pdf", "file": "SideKick - The Book of Elon - Cheat Sheet.pdf", "thumb": "thumbs/the-book-of-elon.jpg", "added": "2026-12-07"},
+    {"shelf": "books", "title": "Same as Ever", "author": "Morgan Housel", "desc": "12 lessons on what never changes, on one page. Free.", "pdf": "sheets/same-as-ever.pdf", "file": "SideKick - Same as Ever - Cheat Sheet.pdf", "thumb": "thumbs/same-as-ever.jpg", "added": "2026-12-07"},
+    {"shelf": "books", "title": "Born to Shine", "author": "Kendra Scott", "desc": "11 lessons on doing good and building a life you love, on one page. Free.", "pdf": "https://drive.google.com/file/d/1tdSNEnZoRcxb6vTrthjmxilX77eT7kie/view", "file": "SideKick - Born to Shine - Cheat Sheet.pdf", "thumb": "https://lh3.googleusercontent.com/d/1FAYdW43giwgk93Bg9_j__6wu0o5FlXgl", "added": "2026-12-07"},
+    {"shelf": "books", "title": "The Wealth of Nations", "author": "Adam Smith", "desc": "12 lessons on how nations get rich, on one page. Free.", "pdf": "https://drive.google.com/file/d/1LPZ0Q3vdP0M0PiHscwv2yulKNAoPCi7O/view", "file": "SideKick - The Wealth of Nations - Cheat Sheet.pdf", "thumb": "https://lh3.googleusercontent.com/d/1XYyDElKyw7MTuDhSYJUelZcl2yjQ7v-7", "added": "2026-12-07"}
+  ]
+}
