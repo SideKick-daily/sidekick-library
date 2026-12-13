@@ -71,6 +71,16 @@
       "file": "SideKick - Palantir - How It Works Cheat Sheet.pdf",
       "thumb": "thumbs/palantir-how-it-works.jpg",
       "added": "2026-12-13"
+    },
+    {
+      "shelf": "how-it-works",
+      "title": "Airbnb",
+      "author": "How It Works",
+      "desc": "How Airbnb works, on one page. Free.",
+      "pdf": "sheets/airbnb-how-it-works.pdf",
+      "file": "SideKick - Airbnb - How It Works Cheat Sheet.pdf",
+      "thumb": "thumbs/airbnb-how-it-works.jpg",
+      "added": "2026-12-13"
     }
   ]
 }
