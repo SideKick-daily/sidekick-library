@@ -61,6 +61,16 @@
       "file": "SideKick - The Wealth of Nations - Cheat Sheet.pdf",
       "thumb": "thumbs/the-wealth-of-nations.jpg",
       "added": "2026-12-07"
+    },
+    {
+      "shelf": "how-it-works",
+      "title": "Palantir",
+      "author": "How It Works",
+      "desc": "How Palantir works, on one page. Free.",
+      "pdf": "sheets/palantir-how-it-works.pdf",
+      "file": "SideKick - Palantir - How It Works Cheat Sheet.pdf",
+      "thumb": "thumbs/palantir-how-it-works.jpg",
+      "added": "2026-12-13"
     }
   ]
 }
