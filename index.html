@@ -30,7 +30,8 @@ nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;padding:10px
 nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .blurb{color:var(--muted);font-size:16px;margin:10px 0 18px;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;padding-bottom:40px}
-.item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;scroll-margin-top:90px;transition:box-shadow .6s}
+.item.hl{box-shadow:0 0 0 4px #FF6718}
 .item img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;display:block;background:var(--card);border-bottom:1px solid var(--line)}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h2{margin:0;font-size:20px;font-weight:700;line-height:1.15}
@@ -79,17 +80,19 @@ fetch('library.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{
   const tabs=document.getElementById('tabs'),shelf=document.getElementById('shelf'),blurb=document.getElementById('blurb');
   tabs.innerHTML=L.shelves.map(s=>`<a href="#${esc(s.id)}" data-id="${esc(s.id)}">${esc(s.name)}</a>`).join('');
   function show(){
-    const id=(location.hash.slice(1))||L.shelves[0].id;
+    const [id,slug]=decodeURIComponent(location.hash.slice(1)).split('/');
     const s=L.shelves.find(x=>x.id===id)||L.shelves[0];
     tabs.querySelectorAll('a').forEach(a=>a.dataset.id===s.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     blurb.textContent=s.blurb;
     const items=L.items.filter(i=>i.shelf===s.id).sort((a,b)=>b.added.localeCompare(a.added));
     shelf.innerHTML=items.length?`<div class="grid">${items.map(i=>{
       const local=!/^https?:/.test(i.pdf);
-      return `<article class="item"><img src="${esc(i.thumb)}" alt="Cheat sheet preview: ${esc(i.title)}" loading="lazy">
+      const sl=i.pdf.split('/').pop().replace(/\.pdf$/,'');
+      return `<article class="item" id="${esc(sl)}"><img src="${esc(i.thumb)}" alt="Cheat sheet preview: ${esc(i.title)}" loading="lazy">
       <div class="body"><h2>${esc(i.title)}</h2>${i.author?`<div class="by">${esc(i.author)}</div>`:''}<p class="desc">${esc(i.desc)}</p>
       <a class="dl" href="${esc(i.pdf)}" ${local?`download="${esc(i.file)}"`:'target="_blank" rel="noopener"'}>Download PDF</a></div></article>`}).join('')}</div>`
       :`<div class="empty"><h2>Coming soon</h2><p>The first ${esc(s.name)} cheat sheets are on the way. Subscribe to get them first.</p></div>`;
+    if(slug){const el=document.getElementById(slug);if(el){setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2600)},150)}}
   }
   addEventListener('hashchange',show); show();
 });
