@@ -39,6 +39,9 @@ nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .desc{font-size:15px;line-height:1.4;margin:2px 0 10px;flex:1}
 .dl{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink)}
 .dl:hover{background:var(--ink);color:#fff}
+.pv{display:block;cursor:zoom-in}
+.pv img{transition:opacity .15s}
+.pv:hover img{opacity:.88}
 .empty{background:var(--card);border-radius:14px;padding:36px 22px;text-align:center;margin-bottom:40px}
 .empty h2{margin:0 0 6px;font-size:22px}
 .empty p{margin:0;color:var(--muted)}
@@ -88,7 +91,7 @@ fetch('library.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{
     shelf.innerHTML=items.length?`<div class="grid">${items.map(i=>{
       const local=!/^https?:/.test(i.pdf);
       const sl=i.pdf.split('/').pop().replace(/\.pdf$/,'');
-      return `<article class="item" id="${esc(sl)}"><img src="${esc(i.thumb)}" alt="Cheat sheet preview: ${esc(i.title)}" loading="lazy">
+      return `<article class="item" id="${esc(sl)}"><a class="pv" href="${esc(i.pdf)}" target="_blank" rel="noopener" title="Open the one-pager in a new tab"><img src="${esc(i.thumb)}" alt="Open the ${esc(i.title)} one-pager (PDF, new tab)" loading="lazy"></a>
       <div class="body"><h2>${esc(i.title)}</h2>${i.author?`<div class="by">${esc(i.author)}</div>`:''}<p class="desc">${esc(i.desc)}</p>
       <a class="dl" href="${esc(i.pdf)}" ${local?`download="${esc(i.file)}"`:'target="_blank" rel="noopener"'}>Download PDF</a></div></article>`}).join('')}</div>`
       :`<div class="empty"><h2>Coming soon</h2><p>The first ${esc(s.name)} cheat sheets are on the way. Subscribe to get them first.</p></div>`;
