@@ -42,6 +42,14 @@ nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .pv{display:block;cursor:zoom-in}
 .pv img{transition:opacity .15s}
 .pv:hover img{opacity:.88}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(22,24,29,.86);display:none;flex-direction:column;align-items:center;padding:14px 12px 18px;gap:12px}
+.lb.on{display:flex}
+.lb .bar{width:100%;max-width:820px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lb .t{color:#fff;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb button{flex:none;border:0;background:#fff;color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
+.lb .sc{flex:1;min-height:0;width:100%;max-width:820px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#fff}
+.lb .sc img{width:100%;display:block}
+.lb .go{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px}
 .empty{background:var(--card);border-radius:14px;padding:36px 22px;text-align:center;margin-bottom:40px}
 .empty h2{margin:0 0 6px;font-size:22px}
 .empty p{margin:0;color:var(--muted)}
@@ -56,7 +64,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 36px;font-size:13px;color
 </head>
 <body>
 <section class="cta" aria-label="Subscribe"><div class="in">
-<p><span>Subscribe to SideKick's Substack for free for more content!</span><svg viewBox="0 0 26 30" aria-hidden="true"><path fill="#fff" d="M0 0h26v3.4H0zM0 6.4h26v3.4H0zM0 12.8h26V30l-13-7.3L0 30z"/></svg></p>
+<p><span>Subscribe to SideKick's Substack!</span><svg viewBox="0 0 26 30" aria-hidden="true"><path fill="#fff" d="M0 0h26v3.4H0zM0 6.4h26v3.4H0zM0 12.8h26V30l-13-7.3L0 30z"/></svg></p>
 <a href="https://sidekickdaily.substack.com/?utm_campaign=profile_chips" target="_blank" rel="noopener">Subscribe for free</a>
 </div></section>
 <div class="wrap">
@@ -76,6 +84,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 36px;font-size:13px;color
 <a href="https://www.instagram.com/sidekick.daily/">@sidekick.daily</a>
 </footer>
 </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="One-pager preview"><div class="bar"><span class="t" id="lbt"></span><button type="button" id="lbx" aria-label="Close preview">&times;</button></div><div class="sc"><img id="lbi" alt=""></div><a class="go" id="lbd" href="#">Download PDF</a></div>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -98,6 +107,22 @@ fetch('library.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{
     if(slug){const el=document.getElementById(slug);if(el){setTimeout(()=>{el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2600)},150)}}
   }
   addEventListener('hashchange',show); show();
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbd=document.getElementById('lbd');
+  const touch=matchMedia('(hover: none), (max-width: 640px)');
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src')};
+  document.getElementById('lbx').onclick=close;
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+  shelf.addEventListener('click',e=>{
+    const a=e.target.closest('a.pv'); if(!a||!touch.matches) return;
+    e.preventDefault();
+    const pdf=a.getAttribute('href'), card=a.closest('.item'), dl=card.querySelector('a.dl');
+    lbi.src=pdf.replace(/^sheets\//,'previews/').replace(/\.pdf$/,'.jpg');
+    lbi.alt=card.querySelector('h2').textContent+' one-pager';
+    document.getElementById('lbt').textContent=card.querySelector('h2').textContent;
+    lbd.href=pdf; dl.hasAttribute('download')?lbd.setAttribute('download',dl.getAttribute('download')):lbd.removeAttribute('download');
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  });
 });
 </script>
 </body>
