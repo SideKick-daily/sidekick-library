@@ -47,9 +47,12 @@ nav a[aria-current="page"]{background:var(--ink);color:#fff}
 .lb .bar{width:100%;max-width:820px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .lb .t{color:#fff;font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lb button{flex:none;border:0;background:#fff;color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer}
-.lb .sc{flex:1;min-height:0;width:100%;max-width:820px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#fff}
+.lb .sc{flex:0 1 auto;min-height:0;width:100%;max-width:820px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#fff}
 .lb .sc img{width:100%;display:block}
-.lb .go{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px}
+.lb .acts{display:flex;gap:10px;align-items:center}
+.lb .go{width:auto;height:auto;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:16px;padding:12px 22px;border-radius:999px}
+.lb .pdf{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;border:1.5px solid #fff}
+.lb .tip{margin:0;color:#C9CED8;font-size:13px;text-align:center}
 .empty{background:var(--card);border-radius:14px;padding:36px 22px;text-align:center;margin-bottom:40px}
 .empty h2{margin:0 0 6px;font-size:22px}
 .empty p{margin:0;color:var(--muted)}
@@ -84,7 +87,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 36px;font-size:13px;color
 <a href="https://www.instagram.com/sidekick.daily/">@sidekick.daily</a>
 </footer>
 </div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="One-pager preview"><div class="bar"><span class="t" id="lbt"></span><button type="button" id="lbx" aria-label="Close preview">&times;</button></div><div class="sc"><img id="lbi" alt=""></div><a class="go" id="lbd" href="#">Download PDF</a></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="One-pager preview"><div class="bar"><span class="t" id="lbt"></span><button type="button" id="lbx" aria-label="Close preview">&times;</button></div><div class="sc"><img id="lbi" alt=""></div><div class="acts"><button type="button" class="go" id="lbs">Save to Photos</button><a class="pdf" id="lbd" href="#">Download PDF</a></div><p class="tip" id="lbtip">Or press and hold the page, then tap Save to Photos.</p></div>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('yr').textContent=new Date().getFullYear();
@@ -111,6 +114,15 @@ fetch('library.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{
   const touch=matchMedia('(hover: none), (max-width: 640px)');
   const close=()=>{lb.classList.remove('on');document.body.style.overflow='';lbi.removeAttribute('src')};
   document.getElementById('lbx').onclick=close;
+  const lbs=document.getElementById('lbs'),tip=document.getElementById('lbtip');
+  lbs.onclick=async()=>{
+    try{
+      const r=await fetch(lbi.src); const b=await r.blob();
+      const f=new File([b],(lbs.dataset.name||'SideKick one-pager')+'.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+    }catch(e){if(e&&e.name==='AbortError')return}
+    tip.textContent='Press and hold the page above, then tap Save to Photos (or Save Image).'; tip.style.color='#fff';
+  };
   lb.addEventListener('click',e=>{if(e.target===lb)close()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
   shelf.addEventListener('click',e=>{
@@ -120,6 +132,7 @@ fetch('library.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{
     lbi.src=pdf.replace(/^sheets\//,'previews/').replace(/\.pdf$/,'.jpg');
     lbi.alt=card.querySelector('h2').textContent+' one-pager';
     document.getElementById('lbt').textContent=card.querySelector('h2').textContent;
+    lbs.dataset.name='SideKick - '+card.querySelector('h2').textContent+' - One-Pager'; tip.textContent='Or press and hold the page, then tap Save to Photos.'; tip.style.color='';
     lbd.href=pdf; dl.hasAttribute('download')?lbd.setAttribute('download',dl.getAttribute('download')):lbd.removeAttribute('download');
     lb.classList.add('on'); document.body.style.overflow='hidden';
   });
