@@ -6,21 +6,6 @@
       "blurb": "The best books, one page each."
     },
     {
-      "id": "how-it-works",
-      "name": "How It Works",
-      "blurb": "Companies, industries and systems, explained on one page."
-    },
-    {
-      "id": "geography",
-      "name": "Geography",
-      "blurb": "Countries, cities and places, on one page."
-    },
-    {
-      "id": "history",
-      "name": "History",
-      "blurb": "Moments that shaped the world, on one page."
-    },
-    {
       "id": "thinking",
       "name": "Thinking & Decision-Making",
       "blurb": "Clearer thinking and better decisions, one page each."
@@ -49,6 +34,21 @@
       "id": "arts-sciences-technology",
       "name": "Arts, Sciences & Technology",
       "blurb": "Ideas from art, science and technology, on one page."
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "blurb": "Moments that shaped the world, on one page."
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "blurb": "Countries, cities and places, on one page."
+    },
+    {
+      "id": "how-it-works",
+      "name": "How It Works",
+      "blurb": "Companies, industries and systems, explained on one page."
     }
   ],
   "items": []
