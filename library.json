@@ -2,7 +2,7 @@
   "shelves": [
     {
       "id": "books",
-      "name": "Books",
+      "name": "Book Lessons",
       "blurb": "The best books, one page each."
     },
     {
