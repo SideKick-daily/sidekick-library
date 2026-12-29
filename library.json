@@ -36,6 +36,11 @@
       "blurb": "Ideas from art, science and technology, on one page."
     },
     {
+      "id": "health",
+      "name": "Health & Wellness",
+      "blurb": "Sleep, food, movement and a healthy mind, on one page."
+    },
+    {
       "id": "history",
       "name": "History",
       "blurb": "Moments that shaped the world, on one page."
