@@ -19,6 +19,36 @@
       "id": "history",
       "name": "History",
       "blurb": "Moments that shaped the world, on one page."
+    },
+    {
+      "id": "thinking",
+      "name": "Thinking & Decision-Making",
+      "blurb": "Clearer thinking and better decisions, one page each."
+    },
+    {
+      "id": "habits",
+      "name": "Habits & Personal Performance",
+      "blurb": "Habits, focus and discipline, on one page."
+    },
+    {
+      "id": "communication",
+      "name": "Communication & Relationships",
+      "blurb": "Better conversations and relationships, on one page."
+    },
+    {
+      "id": "learning",
+      "name": "Learning & Knowledge",
+      "blurb": "Learn, ask and remember better, on one page."
+    },
+    {
+      "id": "money",
+      "name": "Financial, Career & Entrepreneurial Skills",
+      "blurb": "Money, career and business skills, on one page."
+    },
+    {
+      "id": "arts-sciences-technology",
+      "name": "Arts, Sciences & Technology",
+      "blurb": "Ideas from art, science and technology, on one page."
     }
   ],
   "items": [
