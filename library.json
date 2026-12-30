@@ -53,6 +53,16 @@
   ],
   "items": [
     {
+      "shelf": "money",
+      "title": "Get better at negotiating your salary",
+      "author": "Financial, Career & Entrepreneurial Skills",
+      "desc": "6 steps to ask for a raise. On one page. Free.",
+      "pdf": "sheets/salary-negotiation.pdf",
+      "file": "SideKick - Get Better at Negotiating Your Salary - Cheat Sheet.pdf",
+      "thumb": "thumbs/salary-negotiation.jpg",
+      "added": "2026-12-30"
+    },
+    {
       "shelf": "habits",
       "title": "Stop waiting to feel ready",
       "author": "Habits & Personal Performance",
