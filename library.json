@@ -56,5 +56,16 @@
       "blurb": "Companies, industries and systems, explained on one page."
     }
   ],
-  "items": []
+  "items": [
+    {
+      "shelf": "habits",
+      "title": "Stop waiting to feel ready",
+      "author": "Habits & Personal Performance",
+      "desc": "6 ways to tackle procrastination. On one page. Free.",
+      "pdf": "sheets/stop-waiting-to-feel-ready.pdf",
+      "file": "SideKick - Stop Waiting To Feel Ready - Cheat Sheet.pdf",
+      "thumb": "thumbs/stop-waiting-to-feel-ready.jpg",
+      "added": "2026-12-30"
+    }
+  ]
 }
